@@ -1,0 +1,39 @@
+.reset {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .rContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    .goBackLink {
+      text-align: center;
+    }
+    span{
+      text-align: center;
+    }
+  }
+  
+  .rInput {
+    height: 30px;
+    padding: 10px;
+  }
+  
+  .rButton {
+    border: none;
+    padding: 10px 20px;
+    background-color: #ebd7aa;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .rButton:disabled {
+    background-color: #5e0909;
+    cursor: not-allowed;
+  }
+  

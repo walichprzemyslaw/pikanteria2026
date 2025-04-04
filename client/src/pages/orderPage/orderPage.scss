@@ -1,0 +1,73 @@
+.order {
+  background-image: url("https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: 100%;
+  background-repeat: repeat;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #25242482;
+  height: 100%;
+  width: 100vw;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+
+  .orderContainer {
+    background-color: white;
+    // height: 75vh;
+    // max-width: 80vw;
+    height: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    overflow-y: auto;
+
+    .top {
+      padding: 10px;
+      margin: 20px;
+      display: flex;
+      justify-content: space-between;
+
+      .info {
+        display: flex;
+        flex-direction: column;
+
+        h1 {
+          font-size: 20px;
+        }
+      }
+
+      .closeButton {
+        background-color: transparent;
+        border: none;
+        font-size: 25px;
+        cursor: pointer;
+        &:hover {
+          color: #ebd7aa;
+        }
+      }
+    }
+
+    .orderWrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      -webkit-box-shadow: 2px 4px 10px 1px rgba(0, 0, 0, 0.47);
+      box-shadow: 2px 4px 10px 1px rgba(201, 201, 201, 0.47);
+      margin: 0 7.5vw;
+      padding: 20px 0;
+      margin-bottom: 50px;
+
+      .orderItems {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+        margin: 0 10%;
+      }
+    }
+  }
+}

@@ -1,0 +1,347 @@
+.home {
+  background-image: url("https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: 100%;
+  background-repeat: repeat;
+  // position: relative;
+  // z-index: 0;
+
+  display: flex;
+  // overflow: auto;
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+
+  .homeContainer {
+    flex: 19;
+    // margin-left: 75px;
+    width: 100%;
+    align-items: center;
+    // height: 100vh;
+    @media (max-width: 768px) {
+      margin-left: 0;
+    }
+
+    .header {
+      align-items: center;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      min-height: 90vh;
+
+      .logoImage {
+        width: 20rem;
+        height: auto;
+        margin-top: 10px;
+        // position: relative;
+        // z-index: 99;
+      }
+
+      .homeTitle {
+        font-size: 45px;
+        color: #ebd7aa;
+        text-align: center;
+        cursor: pointer;
+      }
+      .homeSubtitle {
+        margin-top: -10px;
+        font-size: 25px;
+        color: #ebd7aa;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .headerContent {
+        margin: 10rem;
+        // height: 100vh;
+        .contentWrapper {
+          position: relative;
+          z-index: 2;
+        }
+
+        .imageContainer {
+          max-width: 100vw;
+          position: absolute;
+          top: 40vh;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          z-index: 1;
+          @media (max-width: 768px) {
+            // display: none;
+            // position: relative;
+            flex-direction: column;
+            top: 0vh;
+            align-items: center;
+            img{
+              width: 250px;
+              height: 175px;
+            }
+          }
+        }
+
+        .headerImage {
+          width: 350px;
+          height: 250px;
+          object-fit: cover;
+          border-radius: 15px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+          transition: transform 0.3s ease-in-out;
+        }
+
+        .image1 {
+          transform: rotate(-10deg) translateY(-20px);
+          filter: brightness(50%);
+        }
+
+        .image2 {
+          transform: rotate(5deg);
+          filter: brightness(50%);
+        }
+
+        .image3 {
+          transform: rotate(-5deg) translateY(20px);
+          filter: brightness(50%);
+        }
+
+        h1 {
+          font-size: 3.5rem;
+          color: white;
+          text-shadow: 0 0 15px #ebd7aa;
+        }
+        p {
+          font-size: clamp(12px, 2vw, 16px);
+          color: #ebd7aa;
+        }
+        .menuButton {
+          // display: flex;
+          align-items: center;
+          background-color: #ebd7aa;
+          color: black;
+          border: none;
+          font-size: 14px;
+          margin: 20px auto;
+          font-weight: 500;
+          padding: 12px;
+          border-radius: 15px;
+          cursor: pointer;
+          width: fit-content;
+
+          &:hover {
+            transition-duration: 0.5s;
+            background-color: black;
+            color: #ccb686;
+          }
+        }
+      }
+    }
+
+    .homeWrapper {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      // height: 100%;
+      .map-title {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin: 30px 0 15px;
+      }
+
+      .map-container {
+        width: 100%;
+        // margin-top: 6rem;
+        // margin-bottom: 6rem;
+      }
+
+      .left {
+        margin-top: 6rem;
+        margin-bottom: 6rem;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        flex: 1;
+        @media (max-width: 768px) {
+          margin: 0;
+        }
+        h3 {
+          font-size: 1.5rem;
+          font-weight: bold;
+        }
+        p {
+          font-size: 1rem;
+          color: #333;
+        }
+        .homeCards {
+          display: flex;
+          flex-wrap: wrap;
+          @media (max-width: 768px) {
+            flex-direction: column;
+          }
+          .homeCard {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            padding: 10px;
+            flex-direction: column;
+            // width: 25vw;
+            min-width: 150px;
+            max-width: 250px;
+            // min-width: 25vw;
+            // border: 1px solid black;
+
+            h1 {
+              font-size: 14px;
+            }
+            p {
+              font-size: 12px;
+              color: #333;
+            }
+
+            .icon {
+              font-size: 50px;
+              color: #ebd7aa;
+            }
+          }
+        }
+
+        .homeWrapperAbout {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          box-sizing: border-box;
+          @media (max-width: 768px) {
+            flex-wrap: wrap;
+          }
+        }
+
+        .aboutLeft,
+        .aboutRight {
+          min-width: 300px;
+          flex: 1;
+          padding: 2rem;
+        }
+
+        .menuButton {
+          align-items: center;
+          background-color: #ebd7aa;
+          color: black;
+          border: none;
+          font-size: 14px;
+          margin: 20px auto;
+          font-weight: 500;
+          padding: 12px;
+          border-radius: 15px;
+          cursor: pointer;
+          width: fit-content;
+          display: block;
+          transition: background-color 0.5s, color 0.5s;
+        }
+
+        .menuButton:hover {
+          background-color: black;
+          color: #ccb686;
+        }
+
+        .aboutRightPictures {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          gap: 20px;
+        }
+
+        .pictureOne {
+          width: 45%;
+          max-width: 400px;
+          border: 3px solid #ebd7aa;
+          position: relative;
+          top: 20px;
+        }
+
+        .pictureTwo {
+          width: 45%;
+          max-width: 400px;
+          border: 3px solid #ebd7aa;
+          box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+          position: relative;
+          margin-left: -10%;
+          top: -20px;
+        }
+      }
+      .right {
+        margin-top: 6rem;
+        margin-bottom: 6rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .section-description {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .promoCards {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 10px auto;
+        margin-bottom: 20px;
+        gap: 15px;
+      }
+
+      .promo-image {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+      }
+
+      .promo-image:hover {
+        transform: scale(1.1);
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+      }
+      .onlineButton {
+        margin: 10rem;
+        .menuButton {
+          // display: flex;
+          align-items: center;
+          background-color: #ebd7aa;
+          color: black;
+          border: none;
+          font-size: 14px;
+          margin: 20px auto;
+          font-weight: 500;
+          padding: 1.5rem 10rem;
+          border-radius: 15px;
+          cursor: pointer;
+          width: fit-content;
+
+          &:hover {
+            transition-duration: 0.5s;
+            background-color: black;
+            color: #ccb686;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+.privacy {
+  background-image: url("https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-size: 100%;
+  background-repeat: repeat;
+
+    display: flex;
+  
+    .privacyContainer {
+      // position: relative;
+      flex: 19;
+      // margin-left: 75px;
+      // margin-right: 20px;
+      margin-bottom: 30px;
+      align-items: center;
+      min-height: 100vh;
+      width: 100%;
+      // min-width: calc(100vw - 75px);
+      // min-width: 90%;
+      // position: absolute;
+  
+      @media (max-width: 768px) {
+        margin-left: 0;
+      }
+  
+      hr {
+        margin-top: 10px;
+        height: 0;
+        border: 0.5px solid #efecec;
+      }
+  
+      .privacyWrapper {
+        align-items: center;
+        display: block;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 150px auto;
+        padding: 0 50px;
+        max-width: 900px;
+        // height: 90vh;
+        h4{
+          margin: 10px;
+        }
+        span {
+          display: block;
+        }
+      }
+    }
+  }
+  

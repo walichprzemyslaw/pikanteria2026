@@ -1,0 +1,542 @@
+.app.dark {
+  background-color: black;
+  // background-image: url("https://images.unsplash.com/photo-1535868463750-c78d9543614f?q=80&w=2952&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  // background-size: 100%;
+  // background-repeat: repeat;
+  color: rgb(156, 156, 156);
+
+  .navbar {
+    .wrapper {
+      .items {
+        .item {
+          &:hover {
+            background-color: #333;
+          }
+
+          .icon {
+            color: #999;
+          }
+        }
+      }
+    }
+  }
+
+  .cookie {
+    background-color: #111;
+    border-color: #333;
+  }
+
+  .privacy-policy-popup {
+    .popup-content {
+      background-color: #111;
+      border-color: #333;
+      color: #999;
+    }
+  }
+
+  .sidebar,
+  .sidebarMobile {
+    // background-color: #111;
+    border-color: #333;
+    .mobile-menu {
+      background-image: url("https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+      background-size: 100%;
+      background-repeat: repeat;
+  
+    }
+
+    .top {
+      ul {
+        .item {
+          &:hover {
+            background-color: #333;
+          }
+          li {
+            .icon {
+              color: #999;
+            }
+          }
+        }
+      }
+    }
+
+    .bottom {
+      ul {
+        .item {
+          &:hover {
+            background-color: #333;
+          }
+          li {
+            .icon {
+              color: #999;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .home {
+    background-image: url("https://images.unsplash.com/photo-1578662996442-48f60103fc96?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-size: 100%;
+    background-repeat: repeat;
+
+    .homeContainer {
+      .header {
+        .headerContent {
+          
+
+          h1 {
+            font-size: 3.5rem;
+          }
+          p {
+            font-size: clamp(12px, 2vw, 16px);
+            color: #333;
+          }
+        }
+      }
+    }
+    .homeWrapper {
+      // background-color: #111;
+      .left {
+        p {
+          color: #999;
+        }
+      }
+      .hompageModalContainer {
+        .modalBox {
+          background-color: #111 !important;
+          border-color: #333 !important;
+          color: #999 !important;
+          .closeButton {
+            color: #999;
+          }
+        }
+      }
+    }
+  }
+
+  .errorContainer {
+    .errorBox {
+      background-color: #333;
+    }
+  }
+
+  .addedToCartContainer {
+    .addedToCartInfo {
+      background-color: #333;
+    }
+  }
+
+  .settings {
+    .settingsContainer {
+      .settingsWrapper {
+        background-color: #111;
+        .settingsLeft {
+          .formInput {
+            input {
+              background: transparent;
+              color: #999;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cart {
+    .cartContainer {
+      background-color: #333;
+      .cartTop {
+        .cartHeader {
+          .cartHeaderRight {
+            .closeButton {
+              color: #999;
+              &:hover {
+                color: #ebd7aa;
+              }
+            }
+          }
+        }
+      }
+    }
+    .cartDelete {
+      color: #ebd7aa;
+      cursor: pointer;
+    }
+  }
+
+  .checkout {
+    .checkoutContainer {
+      background-color: #333;
+      .checkoutTop {
+        .checkoutHeader {
+          .checkoutHeaderLeft {
+            h1 {
+              color: #999;
+            }
+          }
+          .checkoutHeaderRight {
+            .closeButton {
+              color: #999;
+              &:hover {
+                color: #ebd7aa;
+              }
+            }
+          }
+        }
+      }
+      .checkoutBottom {
+        .bottomLeft {
+          .contactData {
+            .formInput {
+              input {
+                background: transparent;
+                color: #999;
+              }
+              textarea {
+                color: #999;
+                background: transparent;
+                &:active {
+                  outline: #ebd7aa;
+                }
+              }
+            }
+          }
+          .emailInput {
+            input {
+              background: transparent;
+              color: #999;
+            }
+          }
+
+          .deliveryData {
+            .deliveryButtons {
+              .active {
+                border: 2px solid white;
+              }
+              .deliveryOption {
+                background-color: #333;
+                color: #999;
+              }
+            }
+            select {
+              background: transparent;
+            }
+            .homeNumber {
+              input {
+                background: transparent;
+                color: #999;
+              }
+            }
+            .css-13cymwt-control,
+            .css-1dimb5e-singleValue {
+              background: transparent;
+              color: #999;
+            }
+          }
+
+          .commentsData {
+            .comments {
+              textarea {
+                color: #999;
+                background: transparent;
+                &:active {
+                  outline: #ebd7aa;
+                }
+              }
+            }
+          }
+        }
+        .bottomRight {
+          h1 {
+            color: #999;
+          }
+
+          .totalPrice {
+            color: #999;
+          }
+
+          .deliveryMethod {
+            .title {
+              color: #999;
+            }
+          }
+          .deliveryData {
+            select {
+              background: transparent;
+              color: rgb(156, 156, 156);
+            }
+          }
+          .paymentMethod {
+            .title {
+              color: #999;
+            }
+          }
+          .tipData {
+            .tipButtons {
+              .active {
+                border: 2px solid white;
+              }
+              .tipOption {
+                background-color: #333;
+                color: #999;
+              }
+            }
+          }
+          .paymentData {
+            .paymentButtons {
+              .active {
+                border: 2px solid white;
+              }
+              .paymentOption {
+                background-color: #333;
+                color: #999;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cardContainer {
+    flex: 1;
+    margin: 5px 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #999;
+    border-radius: 10px;
+
+    &:hover {
+      background-color: #333;
+    }
+  }
+
+  .categories {
+    .categoryItem {
+      li {
+        .icon {
+          color: #999;
+
+          &:hover {
+            background-color: #333;
+          }
+        }
+      }
+    }
+
+    // .active {
+    //   li {
+    //     cursor:initial;
+    //     .icon {
+    //       color: white;
+    //       background-color: black;
+
+    //       &:hover {
+    //         background-color: black;
+    //       }
+    //     }
+    //   }
+    //   .categoryTitle {
+    //     color: white;
+    //   }
+    // }
+  }
+
+  .modal {
+    background-color: rgba(153, 153, 153, 0.85);
+    color: #dbdbdb;
+    .modalContainer {
+      .details {
+        .detailsLeft {
+          .active {
+            background-color: #333;
+          }
+          .sizeOption {
+            border: 2px solid white;
+            .medium {
+              color: #fff;
+            }
+            .large {
+              color: #fff;
+            }
+          }
+          .sizeTitle {
+            color: #fff;
+          }
+          .addToCart {
+            .quantityContainer {
+              border: 1px solid white;
+              background-color: #333;
+              .icon {
+                color: #fff;
+              }
+              .quantity {
+                color: #fff;
+              }
+            }
+          }
+          .addToCartButton {
+            background-color: rgba(235, 215, 170, 0.75);
+            &:hover {
+              background-color: rgba(235, 215, 170, 1);
+            }
+          }
+        }
+        .detailsRight {
+        }
+      }
+      .options {
+        ul.ingredients li label {
+          background-color: transparent;
+          border: 2px solid white;
+          color: #ffffff;
+        }
+
+        ul.ingredients li input[type="checkbox"]:checked + label {
+          border: 2px solid #333;
+          background-color: #333;
+          color: #ffffff;
+          transition: all 0.2s;
+        }
+        ul.ingredients li input[type="checkbox"]:focus + label {
+          border: 2px solid #333;
+        }
+      }
+    }
+  }
+
+  .duo {
+    background-color: rgba(153, 153, 153, 0.85);
+    color: #dbdbdb;
+    .duoContainer {
+      background-color: rgba(153, 153, 153, 0.85);
+      color: #dbdbdb;
+      .duoTop {
+        .duoLeft {
+          .active {
+            background-color: #333;
+          }
+          .sizeOption {
+            border: 2px solid white;
+            .medium {
+              color: #fff;
+            }
+            .large {
+              color: #fff;
+            }
+          }
+          .sizeTitle {
+            color: #fff;
+          }
+          .addToCart {
+            .quantityContainer {
+              border: 1px solid white;
+              background-color: #333;
+              .icon {
+                color: #fff;
+              }
+              .quantity {
+                color: #fff;
+              }
+            }
+          }
+          .addToCartButton {
+            background-color: rgba(235, 215, 170, 0.75);
+            &:hover {
+              background-color: rgba(235, 215, 170, 1);
+            }
+          }
+        }
+        .duoRight {
+        }
+      }
+
+      .duoBottom {
+        .duoPizza {
+          ul.pizzas li label {
+            background-color: transparent;
+            border: 2px solid white;
+            color: #ffffff;
+          }
+
+          ul.pizzas li input[type="checkbox"]:checked + label {
+            border: 2px solid #333;
+            background-color: #333;
+            color: #ffffff;
+            transition: all 0.2s;
+          }
+          ul.pizzas li input[type="checkbox"]:focus + label {
+            border: 2px solid #333;
+          }
+        }
+        .duoIngredients {
+          ul.ingredients li label {
+            background-color: transparent;
+            border: 2px solid white;
+            color: #ffffff;
+          }
+
+          ul.ingredients li input[type="checkbox"]:checked + label {
+            border: 2px solid #333;
+            background-color: #333;
+            color: #ffffff;
+            transition: all 0.2s;
+          }
+          ul.ingredients li input[type="checkbox"]:focus + label {
+            border: 2px solid #333;
+          }
+        }
+        .duoAddons {
+          ul.addons li label {
+            background-color: transparent;
+            border: 2px solid white;
+            color: #ffffff;
+          }
+
+          ul.addons li input[type="checkbox"]:checked + label {
+            border: 2px solid #333;
+            background-color: #333;
+            color: #ffffff;
+            transition: all 0.2s;
+          }
+          ul.addons li input[type="checkbox"]:focus + label {
+            border: 2px solid #333;
+          }
+        }
+      }
+    }
+  }
+
+  p {
+    color: white !important;
+  }
+  h5,
+  h4 {
+    color: white !important;
+  }
+
+  button {
+    p {
+      color: inherit !important;
+    }
+  }
+
+  .order {
+    .orderContainer {
+      background-color: #111;
+      .orderWrapper {
+        box-shadow: none;
+      }
+      .closeButton {
+        background-color: rgba(235, 215, 170, 0.5);
+        &:hover {
+          background-color: rgba(235, 215, 170, 0.75);
+        }
+      }
+    }
+  }
+}
