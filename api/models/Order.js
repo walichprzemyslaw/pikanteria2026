@@ -84,6 +84,7 @@ const OrderSchema = new mongoose.Schema(
     },
     paymentCompleted: { type: Boolean, default: false },
     paymentReciver: { type: String },
+    deliveryMethod: { type: String },
     delivery: { type: Boolean, required: true },
     deliveryTime: { type: String, required: true },
     comments: { type: String },

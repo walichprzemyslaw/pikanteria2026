@@ -40,6 +40,7 @@ const New = ({ closeNew, fetch }) => {
     status: "preparation",
     paymentMethod: "cash",
     deliveryTime: "jak najszybciej",
+    deliveryMethod: "takeaway"
   });
   const { data, loading } = useFetch(`/products/category/${category}`);
   const { data: employeeData } = useFetch(`/employees`);
@@ -121,9 +122,28 @@ const New = ({ closeNew, fetch }) => {
     return supTotal.toFixed(2);
   };
 
+  const kaucjaTotal = () => {
+    let kaucjaTotal = 0;
+
+  products.forEach((item) => {
+    if (item.size === "large") {
+      kaucjaTotal += item.quantity * item.kaucja;
+    }
+  });
+
+//    products.forEach((item) => (kaucjaTotal += item.quantity * item.kaucja));
+    return kaucjaTotal.toFixed(2);
+  };
+
   let deliveryCost = deliveryTotal();
   let cartAmount = cartTotal();
-  let supAmount = supTotal();
+  let supAmount;
+  let kaucjaAmount = kaucjaTotal();
+  if (delivery === true || info.deliveryMethod === "takeaway") {
+    supAmount = supTotal();
+  } else {
+    supAmount = 0;
+  }
   let tipAmount = (
     (parseFloat(cartAmount) + parseFloat(deliveryCost)) *
     tip
@@ -145,6 +165,7 @@ const New = ({ closeNew, fetch }) => {
   let totalPrice = (
     parseFloat(cartAmount) +
     parseFloat(supAmount) +
+    parseFloat(kaucjaAmount) +
     parseFloat(tipAmount) +
     parseFloat(deliveryCost) -
     parseFloat(discountAmount)
@@ -398,7 +419,7 @@ const New = ({ closeNew, fetch }) => {
                 </button>
               </div>
               <div className="deliveryDetails">
-                {delivery !== "false" && (
+                {delivery !== "false" ? (
                   <>
                     <Creatable
                       options={streets}
@@ -420,7 +441,34 @@ const New = ({ closeNew, fetch }) => {
                       placeholder="Miasto"
                     />
                   </>
-                )}
+                ) : 
+                ( <div className="formInput">
+                  <label>Wybierz metodę odbioru:</label>
+                  <select
+                    id="deliveryMethod"
+                    className="select"
+                    defaultValue={info.deliveryMethod}
+                    onChange={handleChange}
+                  >
+                    <option value="takeaway">Wynos</option>
+                    <option value="table1">Stolik1</option>
+                    <option value="table2">Stolik2</option>
+                    <option value="table3">Stolik3</option>
+                    <option value="table4">Stolik4</option>
+                    <option value="table5">Stolik5</option>
+                    <option value="table6">Stolik6</option>
+                    <option value="table7">Stolik7</option>
+                    <option value="table8">Stolik8</option>
+                    <option value="table9">Stolik9</option>
+                    <option value="table10">Stolik10</option>
+                    <option value="table11">Stolik11</option>
+                    <option value="table12">Stolik12</option>
+                    <option value="table13">Stolik13</option>
+                    <option value="table14">Stolik14</option>
+                    <option value="table15">Stolik15</option>
+                  </select>
+                </div>)
+                }
               </div>
             </div>
             <div className="commentsData">

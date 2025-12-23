@@ -39,6 +39,8 @@ const Modal = ({ closeItemModal, item }) => {
   );
 
   const { data: tasteData } = useFetch(`/ingredients/category/sosy/a`);
+  const { data: teaData } = useFetch(`/ingredients/category/herbata/a`);
+  const { data: alkoData } = useFetch(`/ingredients/category/drink/a`);
 
   const { data: drinkData } = useFetch(`/ingredients/category/napoje/a`);
 
@@ -201,6 +203,13 @@ const Modal = ({ closeItemModal, item }) => {
   };
 
   const handleDrink = (e, ingredient) => {
+    if (size === "medium") {
+      if (ingredient === "woda gazowana" || ingredient === "woda niegazowana") {
+        setPrice(5);
+      } else {
+        setPrice(item.price[0]);
+      }
+    }
     document.querySelectorAll("input.drink").forEach((el) => {
       if (el.value !== ingredient) {
         el.checked = false;
@@ -277,7 +286,7 @@ const Modal = ({ closeItemModal, item }) => {
             </div>
           </div>
           <div className="detailsLeft">
-            {(item.price.length > 1 && item.category !== "pizza") && (
+            {item.price.length > 1 && item.category !== "pizza" && (
               <>
                 <div className="options">
                   <h4>Wybierz rozmiar:</h4>
@@ -367,6 +376,7 @@ const Modal = ({ closeItemModal, item }) => {
                       name: name,
                       img: item.img,
                       sup: item.sup || 0,
+                      kaucja: item.kaucja || 0,
                       category: item.category,
                       addedIngredients,
                       excludedIngredients,
@@ -631,6 +641,47 @@ const Modal = ({ closeItemModal, item }) => {
                     id={ingredient.name}
                     value={ingredient.name}
                     onChange={(e) => handleTaste(e, ingredient.name)}
+                  />
+                  <label htmlFor={ingredient.name}>{ingredient.name}</label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {(item.name === "herbata mrożona" ||
+          item.name === "herbata richmont") && (
+          <div className="options">
+            <h4>Smak:</h4>
+            <ul className="ingredients">
+              {teaData.map((ingredient, index) => (
+                <li key={index}>
+                  <input
+                    className="taste"
+                    type="checkbox"
+                    id={ingredient.name}
+                    value={ingredient.name}
+                    onChange={(e) => handleDrink(e, ingredient.name)}
+                  />
+                  <label htmlFor={ingredient.name}>{ingredient.name}</label>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {(item.name === "drink" || item.name === "drink bezalkoholowy") && (
+          <div className="options">
+            <h4>Smak:</h4>
+            <ul className="ingredients">
+              {alkoData.map((ingredient, index) => (
+                <li key={index}>
+                  <input
+                    className="taste"
+                    type="checkbox"
+                    id={ingredient.name}
+                    value={ingredient.name}
+                    onChange={(e) => handleDrink(e, ingredient.name)}
                   />
                   <label htmlFor={ingredient.name}>{ingredient.name}</label>
                 </li>

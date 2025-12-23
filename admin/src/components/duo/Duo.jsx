@@ -58,7 +58,7 @@ const Duo = ({ closeDuo, closeItemModal, isZestawTrue }) => {
   // let pizzas = pizzaData.slice(0, pizzaData.length - 1);
 
   let pizzas = pizzaData.slice(0, pizzaData.length);
-  pizzas = pizzas.filter((item) => item.name !=="zestaw");
+  pizzas = pizzas.filter((item) => item.name !=="prosciutto z gruszką");
 
 
   useEffect(() => {
@@ -429,6 +429,7 @@ const Duo = ({ closeDuo, closeItemModal, isZestawTrue }) => {
                       name: isZestaw ? "ZESTAW: pół na pół + sos + napój" : "pół na pół",
                       img: pizza.img,
                       sup: 0,
+                      kaucja: 0,
                       category: "pizza",
                       crust,
                       quantity: 1,

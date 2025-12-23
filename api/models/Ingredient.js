@@ -5,9 +5,9 @@ const IngredientSchema = new mongoose.Schema({
   category: {
     type: String,
     required: true,
-    enum: ["pizza", "burgery","zapiekanki","sałatki","sosy","napoje","dowóz"],
+    enum: ["pizza", "burgery","zapiekanki","sałatki","sosy","napoje","herbata","drink", "dowóz"],
   },
-  price: { type: [Number] },
+  price: { type: [Number] }, 
   isAvailable: { type: Boolean, default: true },
   isAvailableSmall: { type: Boolean},
   isAvailableMedium: { type: Boolean},

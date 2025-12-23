@@ -14,7 +14,7 @@ import {
   handleNotification
 } from "../controllers/order.js";
 import { verifyAdmin, verifyUser } from "../utils/verifyToken.js";
-import { sendReport } from "../utils/report.js";
+import { sendReport, sendReportPaycheck } from "../utils/report.js";
 
 const router = express.Router();
 
@@ -34,7 +34,10 @@ router.post("/online", handleNotification)
 router.get("/today/:day/:month/:year/:status", getOrdersByStatus)
 
 //GET REPORT BY DATE
-router.get("/report/:startDay/:startMonth/:startYear/:endDay/:endMonth/:endYear/:email", sendReport);
+router.get("/report/:startDay/:startMonth/:startYear/:endDay/:endMonth/:endYear/:email", sendReport); 
+
+//GET PAYCHCECK BY DATE
+router.get("/reportpaycheck/:startDay/:startMonth/:startYear/:endDay/:endMonth/:endYear/:email", sendReportPaycheck); 
 
 // GET ORDERS BY USER ID
 router.get("/user/:id", getOrdersByUser)

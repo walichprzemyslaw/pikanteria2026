@@ -91,6 +91,11 @@ const OrderItems = ({ products, editable }) => {
                     opłata SUP: {cartItem.quantity}x {cartItem.sup}zł
                   </h5>
                 )}
+                {cartItem.kaucja > 0 && (
+                  <h5>
+                    kaucja: {cartItem.quantity}x {cartItem.kaucja}zł
+                  </h5>
+                )}
                 <div className="cartDetails">
                   {/* {cartItem.crust.length > 0 && <p>Ciasto: {cartItem.crust}</p>} */}
                   {cartItem.firstHalf.name && (

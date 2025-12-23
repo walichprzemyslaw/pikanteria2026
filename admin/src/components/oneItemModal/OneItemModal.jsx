@@ -329,6 +329,7 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
                     addedIngredients,
                     excludedIngredients,
                     sup: 0.31,
+                    kaucja: 0,
                     price: totalPrice,
                     firstItem: {
                       name: "sałatka",

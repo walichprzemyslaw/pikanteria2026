@@ -219,7 +219,7 @@ export const createOrder = async (req, res, next) => {
   const body = req.body;
   if (req.body.voucherName) {
     const voucherName = req.body.voucherName;
-    const voucherOptions = `https://koscian.omika.pl/api/vouchers/`;
+    const voucherOptions = `https://pikanteriakrosno.pl/api/vouchers/`;
     const options = await axios.get(voucherOptions);
     const voucherDetails = options.data.find(
       (voucher) => voucher.name === voucherName
@@ -233,7 +233,7 @@ export const createOrder = async (req, res, next) => {
 
   // console.log(newOrder._id.toString());
   const orderId = newOrder._id.toString();
-  const id = 32733;
+  const id = 159471;
   // const crc = 3214;
   const crc = Math.floor(Math.random() * 90000) + 10000;
 
@@ -242,16 +242,16 @@ export const createOrder = async (req, res, next) => {
   );
 
   const transactionData = {
-    id: 32733,
+    id: 159471, 
     amount: req.body.totalPrice,
     description: "zamówienie nr " + orderId,
     name: req.body.firstName + " " + req.body.lastName,
     email: req.body.email,
-    crc: crc,
+    crc: crc, 
     md5sum: hash,
-    result_url: `https://admin.omika.pl/api/orders/onlinepaymentdetails/`,
-    return_url: `https://koscian.omika.pl/order/${orderId}`,
-    return_error_url: `https://koscian.omika.pl/order/${orderId}`,
+    result_url: `https://admin.pikanteriakrosno.pl/api/orders/onlinepaymentdetails/`,
+    return_url: `https://pikanteriakrosno.pl/order/${orderId}`,
+    return_error_url: `https://pikanteriakrosno.pl/order/${orderId}`,
     //return_url i return_error_url
     group: req.body.bankId,
     accept_tos: 1,
@@ -262,7 +262,7 @@ export const createOrder = async (req, res, next) => {
   try {
     let url;
     if (req.body.paymentMethod === "online") {
-      // console.log(transactionData);
+      console.log(transactionData);
       const resp = await axios.post(createTransaction, transactionData);
       url = resp.data.url;
       newOrder.trId = resp.data.title;
@@ -271,7 +271,7 @@ export const createOrder = async (req, res, next) => {
     }
 
     const savedOrder = await newOrder.save();
-    sendOrderEmail(savedOrder, bodyJSON, body);
+    // sendOrderEmail(savedOrder, bodyJSON, body);
     const jsonData = Object.assign({}, savedOrder._doc, { url: url });
     res.status(200).json(jsonData);
     console.log(jsonData);
@@ -436,9 +436,10 @@ const isJwsSignatureValid = true;
 
   if (isJwsSignatureValid) {
     if (req.body) {
+      try{
       const order = await Order.findOne({ trId: req.body.tr_id });
       if (order) {
-        const id = 32733;
+        const id = 159471;
         const hashMd5 = md5(
           id +
             order.trId +
@@ -451,40 +452,39 @@ const isJwsSignatureValid = true;
         console.log("REQ BODY:");
         console.log(req.body);
 
-        console.log(req.body.tr_paid);
-        console.log(order.totalPrice);
+        console.log(req.body.tr_paid.toString());
+        console.log(order.totalPrice.toString());
         console.log(req.body.tr_paid === order.totalPrice.toString());
 
         if (
           req.body.tr_status === "TRUE" &&
           req.body.md5sum === hashMd5 &&
           req.body.tr_crc === order.crc &&
-          req.body.tr_paid === order.totalPrice.toString()
+          req.body.tr_paid === order.totalPrice.toFixed(2).toString()
           // && req.body.test_mode !== 1
         ) {
           console.log("wszystko okej");
           order.paymentCompleted = true;
-          order.save();
-          res.status(200).send("TRUE").json(order);
-          return true;
+          await order.save();
+          res.status(200).send("TRUE");
         } else {
           console.log("nie wprowadzono zmian w bazie danych");
-          res.send("TRUE");
-          return true;
+          res.status(200).send("TRUE");
         }
       } else {
         console.log("order not found");
-        res.send("FALSE");
-        return false;
+        res.status(200).send("FALSE");
       }
-    } else {
-      console.log("Coś poszło nie tak");
-      res.send("FALSE");
-      return false;
+    } catch(error) {
+      console.log("Error processing the request::", error);
+      res.status(500).send("Internal Server Error");
     }
   } else {
+    console.log("Coś poszło nie tak");
+    res.status(400).send("FALSE");
+  }
+ } else{
     console.log("error");
-    res.send("FALSE");
-    next(error);
+    res.status(500).send("FALSE");
   }
 };

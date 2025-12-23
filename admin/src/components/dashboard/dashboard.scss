@@ -27,8 +27,8 @@
         button {
           display: flex;
           align-items: center;
-          background-color: #dd1414;
-          color: white;
+          background: #ccb686;
+          color: black;
           border: none;
           font-size: 14px;
           font-weight: 500;
@@ -38,7 +38,8 @@
           width: fit-content;
 
           &:hover {
-            background-color: #ff1c1c;
+            background-color: black;
+            color: #ccb686;
           }
         }
       }
@@ -96,15 +97,15 @@
         }
         .pinBtn {
           background: none;
-          border: 1px solid #ff1c1c;
+          border: 1px solid #ccb686;
           border-radius: 5%;
           font-size: 20px;
           // padding: 10px;
           cursor: pointer;
           color: #333;
           &:hover {
-            color: #ff1c1c;
-          }
+            background: #ccb686;
+            color: black;          }
         }
       }
 
@@ -136,8 +137,8 @@
         button {
           display: flex;
           align-items: center;
-          background-color: #dd1414;
-          color: white;
+          background: #ccb686;
+          color: black;
           border: none;
           font-size: 14px;
           font-weight: 500;
@@ -147,7 +148,8 @@
           width: fit-content;
 
           &:hover {
-            background-color: #ff1c1c;
+            background: black;
+            color: #ccb686;
           }
         }
       }
@@ -155,8 +157,8 @@
     .addOrderButton {
       display: flex;
       align-items: center;
-      background-color: #dd1414;
-      color: white;
+      background: #ccb686;
+          color: black;
       border: none;
       font-size: 20px;
       font-weight: 500;
@@ -166,7 +168,8 @@
       width: fit-content;
 
       &:hover {
-        background-color: #ff1c1c;
+        background: black;
+        color: #ccb686;
       }
     }
   }

@@ -48,6 +48,26 @@ const Report = () => {
     }
   };
 
+  const handleClickPaycheck = async () => {
+    setMessage("");
+    const startDay = startDate.substr(8, 2);
+    const startMonth = startDate.substr(5, 2);
+    const startYear = startDate.substr(0, 4);
+    const endDay = endDate.substr(8, 2);
+    const endMonth = endDate.substr(5, 2);
+    const endYear = endDate.substr(0, 4);
+    let link = `${startDay}/${startMonth}/${startYear}/${endDay}/${endMonth}/${endYear}/${email}`;
+
+    console.log(link);
+    try {
+      await axiosInstance.get(`/orders/reportpaycheck/${link}`);
+      setMessage("Raport wygenerowano pomyślnie.");
+    } catch (error) {
+      console.log(error);
+      setMessage("Wystąpił błąd: " + error);
+    }
+  };
+
   const handlePinChange = (e) => {
     setPin(e.target.value);
   };
@@ -107,8 +127,14 @@ const Report = () => {
                   <input type="date" value={endDate} onChange={handleEndDate} />
                   {endDate}
                 </div>
+              </div>
+
+              <div className="reportForm">
                 <button className="addBtn" onClick={handleClick}>
-                  WYŚLIJ RAPORT
+                  WYŚLIJ RAPORT KASOWY
+                </button>
+                <button className="addBtn" onClick={handleClickPaycheck}>
+                  WYŚLIJ RAPORT PŁACOWY
                 </button>
               </div>
             </>

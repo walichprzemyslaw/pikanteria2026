@@ -16,6 +16,7 @@ import CommentIcon from "@mui/icons-material/Comment";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
 import LocalAtmIcon from "@mui/icons-material/LocalAtm";
 import ReportGmailerrorredIcon from "@mui/icons-material/ReportGmailerrorred";
+import TableBarIcon from '@mui/icons-material/TableBar';
 import { useEffect } from "react";
 
 const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
@@ -27,6 +28,7 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
   const [openModal, setOpenModal] = useState(false);
   const [openStatus, setOpenStatus] = useState(false);
   const [openMethod, setOpenMethod] = useState(false);
+  const [openDeliveryMethod, setOpenDeliveryMethod] = useState(false);
   const [openReciver, setOpenReciver] = useState(false);
   const [info, setInfo] = useState(order);
   const [time, setTime] = useState(order.deliveryTime);
@@ -56,7 +58,7 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
       console.log(info);
       await axiosInstance.put(`/orders/${order._id}`, newOrder);
       fetch();
-      console.log("status")
+      console.log("status");
       setOpenStatus(false);
     } catch (error) {
       console.log(error);
@@ -79,6 +81,22 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
     }
   };
 
+  const handleDeliveryMethod = async (deliveryMethod) => {
+    try {
+      const newOrder = {
+        ...info,
+        deliveryMethod: deliveryMethod,
+      };
+      setInfo(newOrder);
+      await axiosInstance.put(`/orders/${order._id}`, newOrder);
+      setOpenMethod(false);
+      console.log("deliverymethod");
+      fetch();
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   const handlePaymentIsCompleted = async (paymentCompleted) => {
     try {
       const newOrder = {
@@ -88,7 +106,7 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
       setInfo(newOrder);
       await axiosInstance.put(`/orders/${order._id}`, newOrder);
       setOpenMethod(false);
-      console.log("paymentComp")
+      console.log("paymentComp");
       fetch();
     } catch (error) {
       console.log(error);
@@ -104,7 +122,7 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
       setInfo(newOrder);
       await axiosInstance.put(`/orders/${order._id}`, newOrder);
       setOpenReciver(false);
-      console.log("paymentReciver")
+      console.log("paymentReciver");
       fetch();
     } catch (error) {
       console.log(error);
@@ -115,7 +133,16 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
     <div className="card">
       {listMode ? (
         <>
-          <div className={"cardList"+ (order.comments ? 'Bold' : 'Normal')+((order.paymentMethod==="online" && order.paymentCompleted === false) ? 'false' : '' )}>
+          <div
+            className={
+              "cardList" +
+              (order.comments ? "Bold" : "Normal") +
+              (order.paymentMethod === "online" &&
+              order.paymentCompleted === false
+                ? "false"
+                : "")
+            }
+          >
             <span>
               <div
                 className="left"
@@ -172,7 +199,16 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
         </>
       ) : (
         <>
-          <div className={"cardContainer" + (order.comments ? 'Bold' : 'Normal')+((order.paymentMethod==="online" && order.paymentCompleted === false) ? 'false' : '' )}>
+          <div
+            className={
+              "cardContainer" +
+              (order.comments ? "Bold" : "Normal") +
+              (order.paymentMethod === "online" &&
+              order.paymentCompleted === false
+                ? "false"
+                : "")
+            }
+          >
             {order.nip && (
               <span className="nip">
                 <LocalAtmIcon className="icon" />
@@ -269,6 +305,47 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
                     "Odbiór osobisty"
                   )}
                 </span>
+                <span>
+                  <TableBarIcon
+                    className="icon iconClick"
+                    onClick={() => setOpenDeliveryMethod(!openDeliveryMethod)}
+                  />
+                  {order.deliveryMethod === "takeaway"
+                    ? "na wynos"
+                    : order.deliveryMethod === "table1"
+                    ? "stolik 1"
+                    : order.deliveryMethod === "table2"
+                    ? "stolik 2"
+                    : order.deliveryMethod === "table3"
+                    ? "stolik 3"
+                    : order.deliveryMethod === "table4"
+                    ? "stolik 4"
+                    : order.deliveryMethod === "table5"
+                    ? "stolik 5"
+                    : order.deliveryMethod === "table6"
+                    ? "stolik 6"
+                    : order.deliveryMethod === "table7"
+                    ? "stolik 7"
+                    : order.deliveryMethod === "table8"
+                    ? "stolik 8"
+                    : order.deliveryMethod === "table9"
+                    ? "stolik 9"
+                    : order.deliveryMethod === "table10"
+                    ? "stolik 10"
+                    : order.deliveryMethod === "table11"
+                    ? "stolik 11"
+                    : order.deliveryMethod === "table12"
+                    ? "stolik 12"
+                    : order.deliveryMethod === "table13"
+                    ? "stolik 13"
+                    : order.deliveryMethod === "table14"
+                    ? "stolik 14"
+                    : order.deliveryMethod === "table15"
+                    ? "stolik 15"
+                    : order.deliveryMethod === "table16"
+                    ? "stolik 16"
+                    : "brak"}
+                </span>
               </div>
               <div className="right">
                 <span>
@@ -284,8 +361,8 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
                     ? "gotówka"
                     : order.paymentMethod === "terminal"
                     ? "terminal"
-                    : order.paymentMethod === "pyszne" 
-                    ? "pyszne"                    
+                    : order.paymentMethod === "pyszne"
+                    ? "pyszne"
                     : "online"}
                   {order.paymentCompleted === true && (
                     <CheckBoxIcon className="iconGreen" />
@@ -321,6 +398,174 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
                 {order.comments}
               </span>
             )}
+
+            {openDeliveryMethod && (
+              <>
+                <div className="statusChange">
+                  <div
+                    className={
+                      order.deliveryMethod === "takeaway"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("takeaway")}
+                  >
+                    Na wynos
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table1"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table1")}
+                  >
+                    Stolik 1
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table2"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table2")}
+                  >
+                    Stolik 2
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table3"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table3")}
+                  >
+                    Stolik 3
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table4"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table4")}
+                  >
+                    Stolik 4
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table5"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table5")}
+                  >
+                    Stolik 5
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table6"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table6")}
+                  >
+                    Stolik 6
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table7"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table7")}
+                  >
+                    Stolik 7
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table8"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table8")}
+                  >
+                    Stolik 8
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table9"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table9")}
+                  >
+                    Stolik 9
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table10"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table10")}
+                  >
+                    Stolik 10
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table11"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table11")}
+                  >
+                    Stolik 11
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table12"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table12")}
+                  >
+                    Stolik 12
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table13"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table13")}
+                  >
+                    Stolik 13
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table14"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table14")}
+                  >
+                    Stolik 14
+                  </div>
+                  <div
+                    className={
+                      order.deliveryMethod === "table15"
+                        ? "status active"
+                        : "status"
+                    }
+                    onClick={() => handleDeliveryMethod("table15")}
+                  >
+                    Stolik 15
+                  </div>
+                </div>
+              </>
+            )}
+
             {openMethod && (
               <>
                 <div className="statusChange">
@@ -408,7 +653,12 @@ const OrderCard = ({ order, showProducts, listMode, fetch, index }) => {
         </>
       )}
       {openModal && (
-        <Modal order={order} closeModal={setOpenModal} key={order._id} fetch={fetch} />
+        <Modal
+          order={order}
+          closeModal={setOpenModal}
+          key={order._id}
+          fetch={fetch}
+        />
       )}
     </div>
   );

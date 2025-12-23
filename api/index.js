@@ -67,10 +67,7 @@ app.use((err, req, res, next) => {
 
 app.listen(8800, () => {
   connect();
-  cron.schedule('0 23 * * *', ()=> backupMongoDB());
-  // backupMongoDB();
+  // cron.schedule('0 23 * * *', ()=> backupMongoDB());
+  // backupMongoDB();  
   console.log("Connected to server...");
 });
-
-
-  

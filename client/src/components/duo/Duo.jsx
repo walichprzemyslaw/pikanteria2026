@@ -424,6 +424,7 @@ const Duo = ({ closeDuo, closeModal, isZestawTrue }) => {
                           : "pół na pół",
                         img: pizza.img,
                         sup: 0,
+                        kaucja: 0,
                         category: "pizza",
                         crust,
                         quantity: 1,

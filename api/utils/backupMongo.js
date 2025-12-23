@@ -8,7 +8,7 @@ import Order from "../models/Order.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DB_NAME = "pikanteria";
-const ARCHIVE_PATH = path.join(__dirname, `${DB_NAME}.gzip`);
+const ARCHIVE_PATH = path.join(__dirname, `${DB_NAME}2.gzip`);
 
 export const backupMongoDB = async (req, res) => {
   let info =
@@ -303,7 +303,7 @@ export const backupMongoDB = async (req, res) => {
         console.log("Process killed with singal:", signal);
       } else {
         console.log("Backup is successfull");
-        // console.log(log);
+        console.log(log);
         sendBackupEmail(info, log);
       }
     }

@@ -49,6 +49,14 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
       !item.name.includes("zestaw")
   );
 
+  const { data:dataDodatki, loading:loadingDodatki } = useFetch(`/products/category/dodatki`);
+  const { data:dataSalatki, loading:loadingSalatki } = useFetch(`/products/category/sałatki`);
+
+
+  const dataDodatkiProducts = (dataDodatki || []).filter(
+    (item) => item.name === "frytki"
+  );
+
   const [info, setInfo] = useState({
     id: nam,
     img: "https://res.cloudinary.com/dqknlkpku/image/upload/v1700072781/upload/znzgrmrbpugdiroiefkd.jpg",
@@ -199,7 +207,7 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
           </div>
           <div className="modalBoxContent">
             <p>{desc}</p>
-
+           
             <div className="options">
               <h4>
                 {cat === "zapiekanki"
@@ -211,7 +219,7 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
           ? "Trwa ładowanie menu..."
           : dataProducts.filter((ingredient) => ingredient.isAvailable)
                   .length > 0
-                  ? dataProducts
+                  ? dataProducts 
                       .filter((ingredient) => ingredient.isAvailable)
                       .map((ingredient, index) => (
                         <li key={index}>
@@ -320,6 +328,12 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
                 </div>
               </>
             )}
+            {loadingDodatki
+          ? "Trwa ładowanie menu..."
+          : (dataDodatkiProducts.filter((ingredient) => ingredient.isAvailable)
+                  .length > 0) && (dataSalatki.filter((ingredient) => ingredient.isAvailable)
+                  .length > 0)
+                  ?
             <button
               className="addToCartButton"
               disabled={name ? false : true}
@@ -331,6 +345,7 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
                     addedIngredients,
                     excludedIngredients,
                     sup: 0.31,
+                    kaucja: 0,
                     price: totalPrice,
                     firstItem: {
                       name: "sałatka",
@@ -369,6 +384,7 @@ const OneItemModal = ({ closeModal, title, desc, nam, pri }) => {
               <p className="price">{totalPrice.toFixed(2)} zł</p>Dodaj do
               koszyka
             </button>
+              : "Przepraszamy, produkt jest obecnie niedostępny."}
           </div>
         </div>
         <div

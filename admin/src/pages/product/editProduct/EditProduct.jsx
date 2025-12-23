@@ -51,18 +51,20 @@ const EditProduct = ({ item, closeEditor }) => {
     "ser halloumi",
     "ser mimolette",
     "kozi ser",
+    "ser ricotta",
     "ser bawoli bufala",
     "grillowany kurczak",
     "prosciutto cotto",
     "prosciutto crudo",
     "salami milano",
-    "salami spinata",
+    "salami spianata",
     "pancetta",
     "kiełbasa",
     "chorizo",
     "warzywa grillowane",
     "pieczarki",
     "pomidorki",
+    "pomidory suszone",
     "rukola",
     "sałata rzymska",
     "bazylia",
@@ -86,11 +88,15 @@ const EditProduct = ({ item, closeEditor }) => {
     "sos serowy-chili",
     "sos meksykański",
     "sos firecracker",
+    "sos pieprzowy",
     "sos sriracha",
     "kiełki",
     "oliwa",
     "sos vinaigrette",
-    "roszponka"
+    "roszponka",
+    "ketchup",
+    "salami picante",
+    "salami spinata"
   ];
 
   console.log(item);

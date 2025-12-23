@@ -8,8 +8,8 @@ import { addToCart } from "../../redux/cartReducer";
 import Duo from "../duo/Duo";
 
 const Modal = ({ closeModal, item }) => {
-  const [price, setPrice] = useState(item.price[0]);
-  const [size, setSize] = useState("medium");
+  const [price, setPrice] = useState(item.name === "napoje" ? item.price[1] : item.price[0]);
+  const [size, setSize] = useState(item.name === "napoje" ? "large" : "medium");
   const [addedIngredients, setAddedIngredients] = useState([]);
   const [excludedIngredients, setExcludedIngredients] = useState([]);
   const [drink, setDrink] = useState("");
@@ -315,7 +315,7 @@ const Modal = ({ closeModal, item }) => {
               </div>
             </div>
             <div className="detailsLeft">
-            {(item.price.length > 1 && item.category !== "pizza") && (
+            {(item.price.length > 1 && item.category !== "pizza" && item.name !== "napoje") && (
                 <>
                   <div className="options">
                     <h4>Wybierz rozmiar:</h4>
@@ -409,6 +409,7 @@ const Modal = ({ closeModal, item }) => {
                         name: name,
                         img: item.img,
                         sup: item.sup || 0,
+                        kaucja: item.kaucja || 0,
                         category: item.category,
                         addedIngredients,
                         excludedIngredients,

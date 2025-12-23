@@ -25,7 +25,7 @@
   }
 
   a {
-    color: #ff0000; /* Red link color */
+    color: #ccb686; /* Red link color */
     text-decoration: none;
 
     &:hover {
@@ -34,8 +34,8 @@
   }
 
   button {
-    background-color: #ff0000; /* Red button background */
-    color: #fff; /* White button text */
+    background-color: #ccb686; /* Red button background */
+    color: black; /* White button text */
     border: none;
     padding: 5px 15px;
     border-radius: 5px;
@@ -43,7 +43,8 @@
     margin-left: 10px;
 
     &:hover {
-      background-color: #ff3333; /* Darker red on hover */
+      background-color: black;
+      color: #ccb686; /* Darker red on hover */
     }
   }
 }

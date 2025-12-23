@@ -21,7 +21,7 @@ const OrderItems = ({ products, editable }) => {
       case "frytki":
         return "";
       default:
-        return "⌀32cm ";
+        return "";
     }
   };
 
@@ -94,8 +94,9 @@ const OrderItems = ({ products, editable }) => {
                   {cartItem.name} {cartItem.quantity>1 && "x"+cartItem.quantity}
                 </h1>
                 {cartItem.sup > 0 && <h5>opłata SUP: {cartItem.quantity}x {cartItem.sup}zł</h5>}
+                {cartItem.kaucja > 0 && cartItem.size === "large" && <h5>kaucja: {cartItem.quantity}x {cartItem.kaucja}zł</h5>}
                 <div className="cartDetails">
-                  {cartItem.crust.length > 0 && <p>Ciasto: {cartItem.crust}</p>}
+                  {/* {cartItem.crust.length > 0 && <p>Ciasto: {cartItem.crust}</p>} */}
                   {cartItem?.firstHalf.name && (
                     <>
                       <h5>Pierwsza połowa: {cartItem.firstHalf.name}</h5>

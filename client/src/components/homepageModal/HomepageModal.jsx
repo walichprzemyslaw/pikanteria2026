@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import "./homepageModal.scss";
 import { addToCart } from "../../redux/cartReducer";
 import { useDispatch } from "react-redux";
+import useFetch from "../../hooks/useFetch";
+
 
 const HomepageModal = ({ closeModal, desc, name, price }) => {
   const dispatch = useDispatch();
@@ -13,6 +15,15 @@ const HomepageModal = ({ closeModal, desc, name, price }) => {
       behavior: "smooth",
     });
   };
+
+    const { data, loading } = useFetch(`/products/category/dodatki`);
+  
+    let dataProducts = data.slice(0, data.length);
+    dataProducts = dataProducts.filter(
+      (item) =>
+        !item.name.includes("sosy") &&
+        !item.name.includes("napoje") 
+    );
 
   return (
     <>
@@ -30,6 +41,11 @@ const HomepageModal = ({ closeModal, desc, name, price }) => {
           </div>
           <div className="modalBoxContent">
             <p>{desc}</p>
+            {loading
+          ? "Trwa ładowanie menu..."
+          : dataProducts.filter((ingredient) => ingredient.isAvailable)
+                  .length > 1
+                  ?
             <button
               className="addToCartButton"
               onClick={() => {
@@ -54,6 +70,7 @@ const HomepageModal = ({ closeModal, desc, name, price }) => {
                     crust: "", 
                     size: "medium",
                     sup: 0,
+                    kaucja: 0,
                     price,
                     quantity: 1,
                     firstItem: {
@@ -90,6 +107,7 @@ const HomepageModal = ({ closeModal, desc, name, price }) => {
             >
               <p className="price">{price} zł</p>Dodaj do koszyka
             </button>
+            : "Przepraszamy, produkt jest obecnie niedostępne."}
           </div>
         </div>
         <div

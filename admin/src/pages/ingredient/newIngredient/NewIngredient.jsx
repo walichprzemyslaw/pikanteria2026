@@ -15,9 +15,11 @@ const NewIngredient = ({ inputs, title }) => {
   const [category, setCategory] = useState("pizza");
   const [normalPrice, setNormalPrice] = useState();
   const [largePrice, setLargePrice] = useState();
-  const axiosInstance = axios.create({baseURL: process.env.REACT_APP_API_URL, withCredentials: true})
+  const axiosInstance = axios.create({
+    baseURL: process.env.REACT_APP_API_URL,
+    withCredentials: true,
+  });
 
- 
   let price;
   category === "pizza"
     ? (price = [parseFloat(normalPrice), parseFloat(largePrice)])
@@ -78,6 +80,8 @@ const NewIngredient = ({ inputs, title }) => {
                   <option value="zapiekanki">Zapiekanki</option>
                   <option value="sałatki">Sałatki</option>
                   <option value="sosy">Sosy</option>
+                  <option value="herbata">Herbata</option>
+                  <option value="drink">Drink</option>
                   <option value="napoje">Napoje</option>
                   <option value="dowóz">Dowóz</option>
                 </select>
@@ -105,6 +109,8 @@ const NewIngredient = ({ inputs, title }) => {
                 </>
               )}
               {category !== "sosy" &&
+                category !== "herbata" &&
+                category !== "drink" &&
                 category !== "napoje" &&
                 category !== "pizza" && (
                   <div className="formInput">

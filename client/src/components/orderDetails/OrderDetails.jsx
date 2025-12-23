@@ -27,9 +27,9 @@ const OrderDetails = ({ item }) => {
   const handleStatus = (order) => {
     switch (order.status) {
       case "preparation":
-        return "W przygotowaniu";
+        return "Oczekuje na przygotowanie";
       case "ready":
-        return "W trakcie dostawy";
+        return "W trakcie przygotowania";
       case "delivered":
         return "Dostarczone";
       case "pending":

@@ -152,7 +152,7 @@ PRODUKTY:<br>
 
 export const sendBackupEmail = async (info, log) => {
   console.log("Backup sended by mail");
-  transport
+  transporter
     .sendMail({
       from: `Pikanteria Krosno <pikanteriakrosno@gmail.com>`,
       to: `Przemysław Walich <walich1995@gmail.com>`,
@@ -174,7 +174,7 @@ export const sendBackupEmail = async (info, log) => {
 
 export const sendReportEmail = async (info, email) => {
   console.log("Report sended by mail");
-  transport
+  transporter
     .sendMail({
       from: `Pikanteria Krosno <pikanteriakrosno@gmail.com>`,
       to: `Admin <${email}>`,
@@ -187,4 +187,4 @@ export const sendReportEmail = async (info, email) => {
     .catch((error) => {
       console.log(error);
     });
-};
+}; 

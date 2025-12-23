@@ -14,8 +14,8 @@ const Privacy = ({ isOpen, onClose }) => {
         <h3>1. Informacje ogólne.</h3>
         <ol>
           <li>
-            Operatorem Serwisu www.omika.pl&nbsp;jest Przedsiębiorstwo handlowo
-            usługowe Tomasz Walich
+            Operatorem Serwisu www.pikanteriakrosno.pl&nbsp;jest Przedsiębiorstwo handlowo
+            usługowe Przemysław Walich
           </li>
           <li>
             Serwis realizuje funkcje pozyskiwania informacji o użytkownikach i
@@ -30,8 +30,8 @@ const Privacy = ({ isOpen, onClose }) => {
               </li>
               <li>
                 Poprzez gromadzenie logów serwera www przez operatora
-                hostingowego Pizzerii Omika, funkcjonującego pod adresem
-                www.omika.pl
+                hostingowego Pikanterii, funkcjonującego pod adresem
+                www.pikanteriakrosno.pl
               </li>
             </ol>
           </li>

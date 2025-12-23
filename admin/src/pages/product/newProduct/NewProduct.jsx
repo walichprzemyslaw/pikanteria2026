@@ -58,13 +58,14 @@ const NewProduct = ({ inputs, title }) => {
     "prosciutto cotto",
     "prosciutto crudo",
     "salami milano",
-    "salami spinata",
+    "salami spianata",
     "pancetta",
     "kiełbasa",
     "chorizo",
     "warzywa grillowane",
     "pieczarki",
     "pomidorki",
+    "pomidory suszone",
     "rukola",
     "sałata rzymska",
     "bazylia",
@@ -88,11 +89,13 @@ const NewProduct = ({ inputs, title }) => {
     "sos serowy-chili",
     "sos meksykański",
     "sos firecracker",
+    "sos pieprzowy",
     "sos sriracha",
     "kiełki",
     "oliwa",
     "sos vinaigrette",
-    "roszponka"
+    "roszponka",
+    "figa"
   ];
 
   const navigate = useNavigate();

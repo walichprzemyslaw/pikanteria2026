@@ -23,7 +23,7 @@ import WorkedHours from "../workedHours/WorkedHours";
 
 const Dashboard = () => {
   const [openNew, setOpenNew] = useState(false);
-  const [showProducts, setShowProducts] = useState(false);
+  const [showProducts, setShowProducts] = useState(true);
   const [listMode, setListMode] = useState(false);
   const [list, setList] = useState();
   const [pendingList, setPendingList] = useState();

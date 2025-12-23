@@ -384,6 +384,7 @@ const TwoItemModal = ({ closeModal, title, nam, pri }) => {
                   ...info,
                   name: nam,
                   sup: 0,
+                  kaucja: 0,
                   price: totalPrice,
                   firstItem: firstItem,
                   secondItem: secondItem,

@@ -135,11 +135,18 @@ const Checkout = ({ closeCheckout }) => {
     let supTotal = 0;
     products.forEach((item) => (supTotal += item.quantity * item.sup));
     return supTotal.toFixed(2);
-  }
+  };
+
+   const kaucjaTotal = () => {
+    let kaucjaTotal = 0;
+    products.forEach((item) => (kaucjaTotal += item.quantity * item.kaucja));
+    return kaucjaTotal.toFixed(2);
+  };
 
   let deliveryCost = deliveryTotal();
   let cartAmount = cartTotal();
   let supAmount = supTotal();
+  let kaucjaAmount = kaucjaTotal();
   let tipAmount = (
     (parseFloat(cartAmount) + parseFloat(deliveryCost)) *
     tip
@@ -158,6 +165,7 @@ const Checkout = ({ closeCheckout }) => {
   let totalPrice = (
     parseFloat(cartAmount) +
     parseFloat(supAmount) +
+    parseFloat(kaucjaAmount) +
     parseFloat(tipAmount) +
     parseFloat(deliveryCost) -
     parseFloat(discountAmount)
@@ -192,7 +200,8 @@ const Checkout = ({ closeCheckout }) => {
     timeRange = getTimeRange(e.target.value, new Date());
     setInfo((prev) => ({
       ...prev,
-      deliveryTime: e.target.value === "true" ? "jak najszybciej" : timeRange[0],
+      deliveryTime:
+        e.target.value === "true" ? "jak najszybciej" : timeRange[0],
     }));
   };
 
@@ -203,7 +212,7 @@ const Checkout = ({ closeCheckout }) => {
     if (
       info.strefa === "A" &&
       delivery !== "false" &&
-      totalPrice - deliveryCost < 25
+      totalPrice - deliveryCost < 20
     ) {
       errors.delivery =
         "Minimalna kwota zamówienia przy dostawie dla wybranej miejscowości musi wynosić 25zł";
@@ -211,7 +220,7 @@ const Checkout = ({ closeCheckout }) => {
     if (
       info.strefa === "B" &&
       delivery !== "false" &&
-      totalPrice - deliveryCost < 50
+      totalPrice - deliveryCost < 40
     ) {
       errors.delivery =
         "Minimalna kwota zamówienia przy dostawie dla wybranej miejscowości musi wynosić 50zł";
@@ -219,7 +228,7 @@ const Checkout = ({ closeCheckout }) => {
     if (
       info.strefa === "C" &&
       delivery !== "false" &&
-      totalPrice - deliveryCost < 70
+      totalPrice - deliveryCost < 90
     ) {
       errors.delivery =
         "Minimalna kwota zamówienia przy dostawie dla wybranej miejscowości musi wynosić 70zł";
@@ -252,7 +261,7 @@ const Checkout = ({ closeCheckout }) => {
       if (isChecked === false) {
         errors.tpayTerms = "Zaakceptuj regulamin płatności online!";
       }
-      if (!bankId){
+      if (!bankId) {
         errors.bankId = "Wybierz sposób płatności online!";
       }
     }
@@ -262,16 +271,25 @@ const Checkout = ({ closeCheckout }) => {
     }
 
     if (new Date().getHours() <= 8 && new Date().getMinutes() <= 50) {
-      errors.hours = "Zamówienia można składać od godziny 9:00 (Jesteśmy otwarci od 13!).";
+      errors.hours =
+        "Zamówienia można składać od godziny 9:00 (Jesteśmy otwarci od 13!).";
     }
 
     if (new Date().getDay() >= 5 && new Date().getDay() <= 6) {
-      if ((new Date().getHours() >= 21 && new Date().getMinutes() > 30) || (new Date().getHours() >= 22)) {
-        errors.hours = "Zamówienia przez Internet przyjmujemy do 30min przed zamknięciem lokalu.";
+      if (
+        (new Date().getHours() >= 21 && new Date().getMinutes() > 30) ||
+        new Date().getHours() >= 22
+      ) {
+        errors.hours =
+          "Zamówienia przez Internet przyjmujemy do 30min przed zamknięciem lokalu.";
       }
     } else {
-      if ((new Date().getHours() >= 20 && new Date().getMinutes() > 30) || (new Date().getHours() >= 21)) {
-        errors.hours = "Zamówienia przez Internet przyjmujemy do 30min przed zamknięciem lokalu.";
+      if (
+        (new Date().getHours() >= 20 && new Date().getMinutes() > 30) ||
+        new Date().getHours() >= 21
+      ) {
+        errors.hours =
+          "Zamówienia przez Internet przyjmujemy do 30min przed zamknięciem lokalu.";
       }
     }
 
@@ -282,7 +300,6 @@ const Checkout = ({ closeCheckout }) => {
 
     setErr(errors);
   };
-
 
   const handleVoucher = () => {
     console.log(voucherName);
@@ -306,16 +323,16 @@ const Checkout = ({ closeCheckout }) => {
       // const start = new Date(voucherDetails.startDate).getDate();
       // const end = new Date(voucherDetails.endDate).getDate();
 
-    const startDay = voucherDetails.startDate.substr(8, 2);
-    const startMonth = voucherDetails.startDate.substr(5, 2);
-    const startYear = voucherDetails.startDate.substr(0, 4);
-    const endDay = voucherDetails.endDate.substr(8, 2);
-    const endMonth = voucherDetails.endDate.substr(5, 2);
-    const endYear = voucherDetails.endDate.substr(0, 4);
+      const startDay = voucherDetails.startDate.substr(8, 2);
+      const startMonth = voucherDetails.startDate.substr(5, 2);
+      const startYear = voucherDetails.startDate.substr(0, 4);
+      const endDay = voucherDetails.endDate.substr(8, 2);
+      const endMonth = voucherDetails.endDate.substr(5, 2);
+      const endYear = voucherDetails.endDate.substr(0, 4);
 
-      const start = new Date(startYear, startMonth-1, startDay);
-      const end = new Date(endYear, endMonth-1, endDay);
-        
+      const start = new Date(startYear, startMonth - 1, startDay);
+      const end = new Date(endYear, endMonth - 1, endDay);
+
       //   startDate.setUTCHours(0, 0, 0, 0);
       //   endDate.setUTCHours(23, 59, 0);
 
@@ -343,7 +360,6 @@ const Checkout = ({ closeCheckout }) => {
   };
   const [disabled, setDisabled] = useState(false);
 
-
   const handleClick = async (e) => {
     e.preventDefault();
     validate();
@@ -367,8 +383,9 @@ const Checkout = ({ closeCheckout }) => {
         if (response.data.paymentMethod === "online") {
           await navigate(`/order/${response.data._id}`);
           window.location.replace(response.data.url);
-          // navigate(response.data.url);
-          // redirect(response.data.url);
+          console.log(response);
+          console.log(response.data);
+          console.log(response.data._id);
         } else {
           await navigate(`/order/${response.data._id}`);
         }
@@ -380,7 +397,6 @@ const Checkout = ({ closeCheckout }) => {
       console.log(err);
     }
   };
-
 
   useEffect(() => {
     if (isCheckedOmikaTerms) {
@@ -565,8 +581,16 @@ const Checkout = ({ closeCheckout }) => {
               <OrderItems products={products} editable={false} />
               <p className="totalPrice">Koszt dostawy: {deliveryCost}</p>
               <p className="totalPrice">Napiwek: {tipAmount}zł</p>
+              <p className="totalPrice">Kaucja: {kaucjaAmount}zł</p>
               <p className="totalPrice">Opłata SUP: {supAmount}zł</p>
-              {supAmount > 0 && <h5>W związku z dyrektywą SUP wydaną przez Unię Europejską, jesteśmy zobowiązani pobrać opłatę 0.31zł za sztukę w przypadku opakowań jednorazowych zawierających tworzywa sztuczne.</h5>}
+              {supAmount > 0 && (
+                <h5>
+                  W związku z dyrektywą SUP wydaną przez Unię Europejską,
+                  jesteśmy zobowiązani pobrać opłatę 0.31zł za sztukę w
+                  przypadku opakowań jednorazowych zawierających tworzywa
+                  sztuczne.
+                </h5>
+              )}
               <p className="totalPrice">Rabat: {discountAmount}zł</p>
               <p className="totalPrice">Łączny koszt: {totalPrice}zł</p>
               {/* <h4 className="wosp">Kwota, którą dzięki Tobie przeznaczymy na WOŚP: {(totalPrice*0.1).toFixed(2)}zł</h4> */}
@@ -664,8 +688,8 @@ const Checkout = ({ closeCheckout }) => {
                       ))}
                     </div>
                     {err?.bankId && !bankId && (
-                        <span className="errorMessage">{err.bankId}</span>
-                      )}
+                      <span className="errorMessage">{err.bankId}</span>
+                    )}
                     <div className="acceptTOS">
                       <label>
                         <input
@@ -700,7 +724,11 @@ const Checkout = ({ closeCheckout }) => {
                   value={info.deliveryTime}
                 >
                   {delivery !== "false" && (
-                    <option value="jak najszybciej">{actualTime.getHours() < 12 ? "Jak najszybciej (jesteśmy otwarci od 12!)" : "Jak najszybciej"}</option>
+                    <option value="jak najszybciej">
+                      {actualTime.getHours() < 12
+                        ? "Jak najszybciej (jesteśmy otwarci od 12!)"
+                        : "Jak najszybciej"}
+                    </option>
                   )}
                   {timeRange.map((option) => (
                     <option value={option} key={option}>
@@ -727,6 +755,11 @@ const Checkout = ({ closeCheckout }) => {
                 {openTerms && <Terms closeTerms={setOpenTerms} />}
                 {err?.terms && isCheckedOmikaTerms === false && (
                   <span className="errorMessage">{err.terms}</span>
+                )}
+                {delivery === "false" && (
+                  <h5>
+                    Szanowni Klienci informujemy, że zamówienia składane z odbiorem osobistym przez Internet są pakowane na wynos.
+                  </h5>
                 )}
               </div>
               {err?.hours || err?.closed || isCheckedOmikaTerms === false ? (

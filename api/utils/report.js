@@ -125,7 +125,7 @@ const endDate = new Date(endYear, endMonth, endDay);
     );
 
     // Get the top 10 selling products by quantity
-    const top10QuantityProducts = sortedQuantityList.slice(0, 10);
+    const top10QuantityProducts = sortedQuantityList.slice(0, 50);
 
     // Convert value map values to an array and sort by total value
     const sortedValueList = [...valueMap.values()].sort(
@@ -442,9 +442,9 @@ const endDate = new Date(endYear, endMonth, endDay);
         2 * pizza2zapiekanka2) +
       " sztuk";
     info += "<br> Sałatki: " + salatkiTotal + " sztuk <br>";
-    info += "<br>Przepracowane godziny: <br>" + employeeInfoString;
-   // info += "<br>TOP10 zamawianych produktów: <br>" + quantityString;
-   // info += "<br>TOP10 wartościowych produktów: <br>" + valueString;
+    // info += "<br>Przepracowane godziny: <br>" + employeeInfoString;
+    info += "<br>TOP10 zamawianych produktów: <br>" + quantityString;
+    info += "<br>TOP10 wartościowych produktów: <br>" + valueString;
     info += "<br>TOP10 adresów: <br>" + top10OrdersByAddressString;
 
 
@@ -454,10 +454,78 @@ const endDate = new Date(endYear, endMonth, endDay);
     console.log(startDate.toLocaleDateString());
     console.log(endDate.toLocaleDateString());
     // console.log(startDate.getDate()+"-"+endDate.getMonth()+"-"+endDate.getFullYear());
-    // console.log(info);
+    console.log(info);
     // sendReportEmail(info, email);
     // res.status(200).json(orders);
   } catch (error) {
     console.log(error);
+  }
+};
+
+export const sendReportPaycheck = async (req, res) => {
+  const startDay = Number(req.params.startDay) + 1;
+  const startMonth = Number(req.params.startMonth) - 1;
+  const startYear = Number(req.params.startYear);
+  const startDate = new Date(startYear, startMonth, startDay);
+
+  const endDay = Number(req.params.endDay) + 1;
+  const endMonth = Number(req.params.endMonth) - 1;
+  const endYear = Number(req.params.endYear);
+  const endDate = new Date(endYear, endMonth, endDay);
+
+  startDate.setUTCHours(0, 0, 0, 0);
+  endDate.setUTCHours(23, 59, 59, 999);
+
+  const email = req.params.email;
+
+  try {
+    const employees = await Employee.find({
+      "workHistory.date": {
+        $gte: startDate,
+        $lte: endDate,
+      },
+    });
+
+    const employeeList = await Promise.all(
+      employees.map(async (employee) => {
+        // Filtrowanie historii pracy w danym zakresie
+        const filteredWorkHistory = employee.workHistory.filter((entry) => {
+          const entryDate = new Date(entry.date);
+          return entryDate >= startDate && entryDate <= endDate;
+        });
+
+        const totalHoursWorked = filteredWorkHistory.reduce((total, entry) => {
+          return total + (entry.hoursWorked || 0);
+        }, 0);
+
+        // Szczegóły dni pracy
+        const workDetailsString = filteredWorkHistory
+          .map((entry) => {
+            const date = new Date(entry.date).toLocaleDateString("pl-PL");
+            const start = entry.startTime || "brak";
+            const end = entry.endTime || "brak";
+            const hours = entry.hoursWorked?.toFixed(2) || "0.00";
+
+            return `- ${date}: ${start} - ${end} (${hours}h)`;
+          })
+          .join("<br>");
+
+        const totalPay = (employee.salary * totalHoursWorked).toFixed(2);
+
+        const employeeString = `<b>${employee.firstName} ${employee.lastName}</b>: ${totalHoursWorked.toFixed(2)}h | Wypłata: ${totalPay}zł<br>${workDetailsString}<br><br>`;
+
+        return employeeString;
+      })
+    );
+
+    const info = employeeList.join("\n");
+
+    // Możesz wysłać e-mailem lub zwrócić JSON
+    await sendReportEmail(info, email);
+    res.status(200).json(info);
+    // console.log(finalReport);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: "Błąd podczas generowania raportu" });
   }
 };

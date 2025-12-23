@@ -24,7 +24,7 @@ const Card = ({ item }) => {
             <p className="ingredients">{item.ingredients.join(", ")}</p>
           </div>
           <div className="detailsRight">
-            <p className="price">{item.price[0]}zł</p>
+            <p className="price">{item.name === "napoje" ? item.price[1] : item.price[0]}zł</p>
           </div>
         </div>
       </div>
